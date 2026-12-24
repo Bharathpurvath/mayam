@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu engineering matrix — a working demo | MAYAM</title>
+<meta name="description" content="A working demo of menu engineering: enter weekly units sold and margin per plate, and every dish lands in one of four boxes — stars, plowhorses, puzzles, dogs — with the thresholds shown.">
+<link rel="canonical" href="https://bharathpurvath.github.io/mayam/demo-menu-matrix.html">
+<meta name="theme-color" content="#F2ECE1">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAYAM">
+<meta property="og:title" content="Menu engineering matrix — a working demo">
+<meta property="og:description" content="Units sold against margin per plate, plotted into stars, plowhorses, puzzles and dogs, with the thresholds shown.">
+<meta property="og:url" content="https://bharathpurvath.github.io/mayam/demo-menu-matrix.html">
+<meta property="og:image" content="https://bharathpurvath.github.io/mayam/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MAYAM — Everything runs from the centre.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Menu engineering matrix — a working demo">
+<meta name="twitter:description" content="Units sold against margin per plate, plotted into four boxes with the thresholds shown.">
+<meta name="twitter:image" content="https://bharathpurvath.github.io/mayam/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="MAYAM home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M25 11 H11 V25"/><path d="M39 11 H53 V25"/><path d="M53 39 V53 H39"/><path d="M11 39 V53 H25"/>
+        <circle cx="32" cy="32" r="3.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="wordmark">Mayam</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="team.html">Team</a>
+      <a href="products.html">Products</a>
+      <details class="navdemo">
+        <summary>Demo</summary>
+        <div class="navdemo-panel">
+          <a href="demo-menu-margin.html">Menu Margin calculator<span>Cost and price a dish</span></a>
+          <a href="demo-menu-matrix.html" aria-current="page">Menu engineering matrix<span>Stars, plowhorses, puzzles, dogs</span></a>
+          <a href="demo-sales-leakage.html">Sales leakage analyser<span>Clean a sales export</span></a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="wrap demo-hero">
+    <p class="eyebrow">Demo · Menu engineering</p>
+    <h1 style="margin-top:1rem">Which dishes earn, and which quietly cost you.</h1>
+    <p class="lede">Enter what each dish sells in a week and what it makes per plate. Every dish lands in one of four boxes, drawn from your own numbers, with the lines that decide it shown on the chart.</p>
+
+    <div class="demo-note">
+      <p><strong>This is a demo, not the product.</strong> The four dishes below are samples. Put in your own and the chart redraws.</p>
+      <p>Menu engineering is the last sheet of the <strong>₹1,499</strong> workbook: eight dishes, costed and priced first, then sorted the same way you see here.</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="wrap demo-body">
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Your dishes</h2>
+        <p class="hint">Margin per plate is what is left after the food cost, before rent and salaries. Units are what you sold last week.</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:34rem">
+        <div class="field">
+          <label for="pop-factor">Popularity line (% of average units)</label>
+          <input type="number" id="pop-factor" min="10" max="200" step="5" value="70" inputmode="numeric">
+        </div>
+      </div>
+
+      <div id="dish-inputs" style="margin-top:1rem"></div>
+
+      <div class="btn-row">
+        <button class="btn ghost" type="button" data-act="add">Add a dish</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>The matrix</h2>
+        <p class="hint" id="thresholds"></p>
+      </div>
+      <div class="chart-wrap" id="chart"></div>
+      <div class="quad-legend">
+        <div class="quad star"><b>Stars</b>Popular and profitable. Keep them exactly as they are, and put them where the eye lands first.</div>
+        <div class="quad plow"><b>Plowhorses</b>Popular but thin. Raise the price a little or take cost out of the plate; do not cut the dish.</div>
+        <div class="quad puzzle"><b>Puzzles</b>Good margin, few buyers. Move them up the menu, rename them, or put them in a combo before you drop them.</div>
+        <div class="quad dog"><b>Dogs</b>Neither popular nor profitable. Cut them, or rebuild the dish and the price together.</div>
+      </div>
+      <div class="mx-list" id="matrix-table"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>How the four boxes are decided</h2>
+        <p class="hint">The same rule every time, so a dish cannot be promoted on a hunch.</p>
+      </div>
+      <div class="formula">
+        <div class="step"><span class="n">1</span><span><b>Average units.</b> Add up the units every dish sold in the week, then divide by the number of dishes. That is what an average dish sells.</span></div>
+        <div class="step"><span class="n">2</span><span><b>Popularity line.</b> 70% of that average. A dish at or above the line is selling well; below it, it is not. The 70% is the usual figure and you can change it above.</span></div>
+        <div class="step"><span class="n">3</span><span><b>Margin line.</b> The average margin per plate across the menu. A dish at or above it earns more than a typical plate.</span></div>
+        <div class="step"><span class="n">4</span><span><b>The four boxes.</b> Above both lines is a Star, above popularity but below margin is a Plowhorse, below popularity but above margin is a Puzzle, below both is a Dog.</span></div>
+        <div class="step"><span class="n">5</span><span><b>Contribution.</b> Units × margin per plate. It is the number that decides what to cut: a Puzzle selling 40 plates a week at ₹200 earns more than a Star selling 60 at ₹80, and the table shows both.</span></div>
+      </div>
+    </div>
+
+    <div class="offer">
+      <h2>What ₹1,499 gets you</h2>
+      <p>Eight dishes costed and priced in one workbook, then sorted into this matrix with your own units sold: the price book, the recipe cards, the dine-in and delivery prices, and the menu engineering sheet. Two days, Excel, and the file is yours to keep and update yourself.</p>
+      <span class="price">₹1,499 <small>eight dishes · two days · the workbook is yours</small></span>
+      <p style="margin-top:1rem">To take it: write to <a href="mailto:bharath.dev040402@gmail.com" style="color:var(--sand);border-bottom:1px solid rgba(242,236,225,.5);text-decoration:none">bharath.dev040402@gmail.com</a> and say how many dishes you want costed.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" aria-label="MAYAM home">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M25 11 H11 V25"/><path d="M39 11 H53 V25"/><path d="M53 39 V53 H39"/><path d="M11 39 V53 H25"/>
+          <circle cx="32" cy="32" r="3.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="wordmark">Mayam</span>
+      </a>
+      <p class="tagline">Everything runs from the centre.</p>
+    </div>
+    <div class="meta">
+      <span>Chennai, India</span>
+      <a class="foot-mail" href="mailto:bharath.dev040402@gmail.com" style="text-transform:none;letter-spacing:0;color:inherit;text-decoration:none;border-bottom:1px solid rgba(30,77,63,.35);padding-bottom:1px;font-size:.84rem">bharath.dev040402@gmail.com</a>
+      <span>&copy; 2026 MAYAM</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/demo-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.MAYAMDemo;
+
+  var state = {
+    factor: 70,
+    dishes: [
+      { name: 'Chicken biryani', units: 120, margin: 150 },
+      { name: 'Masala dosa', units: 300, margin: 60 },
+      { name: 'Paneer tikka', units: 40, margin: 200 },
+      { name: 'Veg cutlet', units: 20, margin: 30 }
+    ]
+  };
+
+  var COLORS = { Star: '#1E4D3F', Plowhorse: '#C06A45', Puzzle: '#6E8C7E', Dog: '#4C5A53' };
+  var TINTS = { Star: 'rgba(30,77,63,.07)', Plowhorse: 'rgba(192,106,69,.07)', Puzzle: 'rgba(110,140,126,.06)', Dog: 'rgba(76,90,83,.06)' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function inr(n, dp) {
+    if (!isFinite(n)) return '—';
+    return '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 });
+  }
+
+  function renderInputs() {
+    document.getElementById('dish-inputs').innerHTML = state.dishes.map(function (d, i) {
+      return '' +
+        '<div class="row" data-row="' + i + '">' +
+          '<div class="row-grid" style="grid-template-columns:1.6fr .8fr .9fr">' +
+            '<div class="field"><label>Dish</label>' +
+              '<input type="text" aria-label="Dish name" data-i="' + i + '" data-k="name" value="' + esc(d.name) + '" placeholder="Dish name"></div>' +
+            '<div class="field"><label>Units / week</label>' +
+              '<input type="number" inputmode="numeric" min="0" step="1" aria-label="Units sold per week" data-i="' + i + '" data-k="units" value="' + esc(d.units) + '"></div>' +
+            '<div class="field"><label>Margin / plate ₹</label>' +
+              '<input type="number" inputmode="numeric" min="0" step="1" aria-label="Margin per plate in rupees" data-i="' + i + '" data-k="margin" value="' + esc(d.margin) + '"></div>' +
+          '</div>' +
+          '<div class="row-foot"><span data-class="' + i + '"></span>' +
+            '<button class="icon-btn" type="button" data-act="del" data-i="' + i + '" aria-label="Remove dish">&times;</button></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function buildSVG(m) {
+    var W = 360, H = 330;
+    var L = 46, R = 14, T = 16, B = 40;
+    var pw = W - L - R, ph = H - T - B;
+
+    var maxU = 1, maxM = 1;
+    m.rows.forEach(function (r) {
+      if (r.units > maxU) maxU = r.units;
+      if (r.margin > maxM) maxM = r.margin;
+    });
+    var xMax = Math.max(maxU, m.popLine) * 1.18 || 1;
+    var yMax = Math.max(maxM, m.marginLine) * 1.18 || 1;
+
+    function px(u) { return L + (u / xMax) * pw; }
+    function py(mm) { return T + ph - (mm / yMax) * ph; }
+
+    var xLine = px(m.popLine);
+    var yLine = py(m.marginLine);
+
+    var s = '';
+    s += '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Menu engineering matrix of ' + m.rows.length + ' dishes">';
+
+    /* quadrant tints */
+    s += '<rect x="' + L + '" y="' + T + '" width="' + Math.max(0, xLine - L) + '" height="' + Math.max(0, yLine - T) + '" fill="' + TINTS.Puzzle + '"/>';
+    s += '<rect x="' + xLine + '" y="' + T + '" width="' + Math.max(0, L + pw - xLine) + '" height="' + Math.max(0, yLine - T) + '" fill="' + TINTS.Star + '"/>';
+    s += '<rect x="' + L + '" y="' + yLine + '" width="' + Math.max(0, xLine - L) + '" height="' + Math.max(0, T + ph - yLine) + '" fill="' + TINTS.Dog + '"/>';
+    s += '<rect x="' + xLine + '" y="' + yLine + '" width="' + Math.max(0, L + pw - xLine) + '" height="' + Math.max(0, T + ph - yLine) + '" fill="' + TINTS.Plowhorse + '"/>';
+
+    /* frame */
+    s += '<rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" fill="none" stroke="rgba(16,28,24,.18)"/>';
+
+    /* threshold lines */
+    s += '<line x1="' + xLine + '" y1="' + T + '" x2="' + xLine + '" y2="' + (T + ph) + '" stroke="#101C18" stroke-width="1.4" stroke-dasharray="5 4"/>';
+    s += '<line x1="' + L + '" y1="' + yLine + '" x2="' + (L + pw) + '" y2="' + yLine + '" stroke="#101C18" stroke-width="1.4" stroke-dasharray="5 4"/>';
+
+    /* quadrant labels */
+    var fs = 9.5;
+    s += '<text x="' + (L + 6) + '" y="' + (T + 15) + '" font-family="Inter,sans-serif" font-size="' + fs + '" letter-spacing="1.2" fill="#4C5A53">PUZZLES</text>';
+    s += '<text x="' + (L + pw - 6) + '" y="' + (T + 15) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="' + fs + '" letter-spacing="1.2" fill="#1E4D3F">STARS</text>';
+    s += '<text x="' + (L + 6) + '" y="' + (T + ph - 8) + '" font-family="Inter,sans-serif" font-size="' + fs + '" letter-spacing="1.2" fill="#4C5A53">DOGS</text>';
+    s += '<text x="' + (L + pw - 6) + '" y="' + (T + ph - 8) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="' + fs + '" letter-spacing="1.2" fill="#C06A45">PLOWHORSES</text>';
+
+    /* axis labels */
+    s += '<text x="' + (L + pw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#4C5A53">Units sold per week</text>';
+    s += '<text transform="translate(13,' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#4C5A53">Margin per plate (₹)</text>';
+
+    /* threshold value labels */
+    s += '<text x="' + (xLine + 4) + '" y="' + (T + ph - 4) + '" font-family="Inter,sans-serif" font-size="9" fill="#4C5A53">' + Math.round(m.popLine) + '</text>';
+    s += '<text x="' + (L + 4) + '" y="' + (yLine - 4) + '" font-family="Inter,sans-serif" font-size="9" fill="#4C5A53">' + inr(m.marginLine) + '</text>';
+
+    /* dots */
+    m.rows.forEach(function (r, i) {
+      var cx = px(r.units), cy = py(r.margin);
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="' + COLORS[r.quadrant] + '" stroke="#FAF6EF" stroke-width="2"/>';
+      s += '<text x="' + cx + '" y="' + (cy + 3.6) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#FAF6EF">' + (i + 1) + '</text>';
+    });
+
+    s += '</svg>';
+    return s;
+  }
+
+  function render() {
+    var m = C.classify(state.dishes, state.factor / 100);
+
+    document.getElementById('thresholds').innerHTML =
+      'Popularity line: <b>' + Math.round(m.popLine) + '</b> units a week (70% of the average dish, ' + Math.round(m.avgUnits) + '). ' +
+      'Margin line: <b>' + inr(m.marginLine, 0) + '</b> a plate (the average across these ' + m.dishes + ' dishes).';
+
+    document.getElementById('chart').innerHTML = buildSVG(m);
+
+    /* classification per input row */
+    m.rows.forEach(function (r, i) {
+      var el = document.querySelector('[data-class="' + i + '"]');
+      if (el) {
+        el.innerHTML = '<span class="tag ' + (r.quadrant === 'Star' ? 'ok' : r.quadrant === 'Plowhorse' ? 'warn' : r.quadrant === 'Dog' ? 'bad' : '') + '">' +
+          r.quadrant + '</span> <span class="muted">' + inr(r.contribution) + ' a week</span>';
+      }
+    });
+
+    var rows = m.rows.map(function (r, i) {
+      return '<div class="mx-row">' +
+        '<span class="n">' + (i + 1) + '</span>' +
+        '<span class="nm">' + esc(r.name || 'Dish ' + (i + 1)) + '</span>' +
+        '<span class="tag ' + (r.quadrant === 'Star' ? 'ok' : r.quadrant === 'Plowhorse' ? 'warn' : r.quadrant === 'Dog' ? 'bad' : '') + '">' + r.quadrant + '</span>' +
+        '<span class="calc">' + r.units.toLocaleString('en-IN') + ' units × ' + inr(r.margin) + ' margin</span>' +
+        '<span class="contrib">' + inr(r.contribution) + ' a week</span>' +
+      '</div>';
+    }).join('');
+
+    document.getElementById('matrix-table').innerHTML =
+      rows +
+      '<div class="mx-row total"><span class="n"></span><span class="nm">Total</span><span></span>' +
+        '<span class="calc">' + m.totalUnits.toLocaleString('en-IN') + ' units</span>' +
+        '<span class="contrib">' + inr(m.totalContribution) + ' a week</span></div>';
+  }
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'pop-factor') { state.factor = parseFloat(t.value) || 70; render(); return; }
+    if (t.dataset.i !== undefined && t.dataset.k) {
+      var i = parseInt(t.dataset.i, 10);
+      var k = t.dataset.k;
+      state.dishes[i][k] = (k === 'name') ? t.value : (parseFloat(t.value) || 0);
+      render();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    if (btn.dataset.act === 'add') {
+      state.dishes.push({ name: 'New dish', units: 0, margin: 0 });
+      renderInputs(); render();
+    } else if (btn.dataset.act === 'del') {
+      state.dishes.splice(parseInt(btn.dataset.i, 10), 1);
+      renderInputs(); render();
+    }
+  });
+
+  renderInputs();
+  render();
+})();
+</script>
+</body>
+</html>
