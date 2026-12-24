@@ -682,3 +682,20 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
   height:44px;
   transform:translateY(-50%);
 }
+
+/* ---------- link to the finished sample ---------- */
+
+.sample-link{
+  margin-top:.9rem;
+  font-size:.86rem;
+  color:var(--muted);
+}
+
+.sample-link a{
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid rgba(30,77,63,.35);
+  padding-bottom:1px;
+}
+
+.sample-link a:hover{border-bottom-color:var(--ink)}
