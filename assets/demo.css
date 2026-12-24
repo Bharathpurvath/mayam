@@ -412,8 +412,8 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- matrix chart ---------- */
 
-.chart-wrap{overflow:hidden;border-radius:12px;background:#fff;border:1px solid var(--rule);padding:.6rem}
-.chart-wrap svg{display:block;width:100%;height:auto}
+.chart-wrap{overflow-x:auto;overflow-y:hidden;border-radius:12px;background:#fff;border:1px solid var(--rule);padding:.6rem;-webkit-overflow-scrolling:touch}
+.chart-wrap svg{display:block;width:100%;min-width:380px;height:auto}
 
 .quad-legend{
   display:grid;
