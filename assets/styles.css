@@ -380,7 +380,7 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
 .portrait::before{
   content:attr(data-initials);
   font-family:Fraunces,Georgia,serif;
-  font-size:1.15rem;
+  font-size:clamp(1.4rem,2.4vw,2.1rem);
   letter-spacing:.08em;
   color:#8B7F69;
 }
