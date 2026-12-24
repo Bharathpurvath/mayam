@@ -571,6 +571,16 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
 
 .site-footer .meta{align-items:flex-start}
 
+.site-footer .meta .foot-area{
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  text-transform:none;
+  letter-spacing:0;
+  font-size:.84rem;
+  color:var(--muted);
+}
+
 .site-footer .meta .foot-wa{
   display:inline-flex;
   align-items:center;
