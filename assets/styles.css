@@ -587,8 +587,7 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
   color:var(--muted);
 }
 
-.site-footer .meta .foot-wa,
-.site-footer .meta .foot-ig{
+.site-footer .meta .foot-wa{
   display:inline-flex;
   align-items:center;
   gap:.45rem;
@@ -602,14 +601,10 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
   border-bottom:0;
 }
 
-.site-footer .meta .foot-wa svg,
-.site-footer .meta .foot-ig svg{width:16px;height:16px;flex:none;color:var(--root)}
-.site-footer .meta .foot-wa span,
-.site-footer .meta .foot-ig span{border-bottom:1px solid rgba(30,77,63,.35);padding-bottom:1px}
-.site-footer .meta .foot-wa:hover,
-.site-footer .meta .foot-ig:hover{color:var(--ink)}
-.site-footer .meta .foot-wa:hover span,
-.site-footer .meta .foot-ig:hover span{border-bottom-color:var(--ink)}
+.site-footer .meta .foot-wa svg{width:16px;height:16px;flex:none;color:var(--root)}
+.site-footer .meta .foot-wa span{border-bottom:1px solid rgba(30,77,63,.35);padding-bottom:1px}
+.site-footer .meta .foot-wa:hover{color:var(--ink)}
+.site-footer .meta .foot-wa:hover span{border-bottom-color:var(--ink)}
 
 .offer-actions{
   display:flex;
