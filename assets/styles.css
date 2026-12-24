@@ -384,6 +384,7 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
   letter-spacing:.08em;
   color:#8B7F69;
 }
+.lead-card .portrait::before{font-size:clamp(2rem,3.2vw,2.8rem);letter-spacing:.04em}
 
 .portrait img{
   position:absolute;
