@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Margin calculator — a working demo | MAYAM</title>
+<meta name="description" content="A working demo of the Menu Margin method: enter what you pay per pack, build dishes from those ingredients, and see the true plate cost, a dine-in price and a delivery price. Runs in your browser.">
+<link rel="canonical" href="https://bharathpurvath.github.io/mayam/demo-menu-margin.html">
+<meta name="theme-color" content="#F2ECE1">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAYAM">
+<meta property="og:title" content="Menu Margin calculator — a working demo">
+<meta property="og:description" content="Cost a dish from your own pack prices, then price it for dine-in and for delivery. Runs entirely in your browser.">
+<meta property="og:url" content="https://bharathpurvath.github.io/mayam/demo-menu-margin.html">
+<meta property="og:image" content="https://bharathpurvath.github.io/mayam/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MAYAM — Everything runs from the centre.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Menu Margin calculator — a working demo">
+<meta name="twitter:description" content="Cost a dish from your own pack prices, then price it for dine-in and for delivery.">
+<meta name="twitter:image" content="https://bharathpurvath.github.io/mayam/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="MAYAM home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M25 11 H11 V25"/><path d="M39 11 H53 V25"/><path d="M53 39 V53 H39"/><path d="M11 39 V53 H25"/>
+        <circle cx="32" cy="32" r="3.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="wordmark">Mayam</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="team.html">Team</a>
+      <a href="products.html">Products</a>
+      <details class="navdemo">
+        <summary>Demo</summary>
+        <div class="navdemo-panel">
+          <a href="demo-menu-margin.html" aria-current="page">Menu Margin calculator<span>Cost and price a dish</span></a>
+          <a href="demo-menu-matrix.html">Menu engineering matrix<span>Stars, plowhorses, puzzles, dogs</span></a>
+          <a href="demo-sales-leakage.html">Sales leakage analyser<span>Clean a sales export</span></a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="wrap demo-hero">
+    <p class="eyebrow">Demo · Menu Margin</p>
+    <h1 style="margin-top:1rem">Cost a dish properly, then price it.</h1>
+    <p class="lede">Put in what you actually pay for a pack, build a dish from those ingredients, and this works out the true plate cost and the price that hits your target food cost, for dine-in and for delivery. It runs in this browser tab. Nothing is sent anywhere, and there is nothing to sign up for.</p>
+
+    <div class="demo-note">
+      <p><strong>This is a demo, not the product.</strong> The prices and dishes loaded below are samples, not a real restaurant's numbers. Replace them with yours.</p>
+      <p>The full workbook costs <strong>₹1,499</strong> and handles eight dishes: the price book, the recipe cards, the menu pricing and the menu engineering sheet, in Excel, yours to keep and update yourself.</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="wrap demo-body">
+
+    <!-- settings -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Your targets</h2>
+        <p class="hint">These apply to every dish. Change one and the prices below move.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="field">
+          <label for="set-target">Target food cost %</label>
+          <input type="number" id="set-target" data-set="target" min="1" max="90" step="1" value="30" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="set-gst">GST % (inside the menu price)</label>
+          <input type="number" id="set-gst" data-set="gst" min="0" max="40" step="0.5" value="5" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="set-comm">Delivery commission %</label>
+          <input type="number" id="set-comm" data-set="commission" min="0" max="60" step="1" value="22" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="set-gw">Payment gateway %</label>
+          <input type="number" id="set-gw" data-set="gateway" min="0" max="10" step="0.5" value="2" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="set-step">Round prices up to ₹</label>
+          <input type="number" id="set-step" data-set="step" min="1" max="100" step="1" value="5" inputmode="numeric">
+        </div>
+      </div>
+    </div>
+
+    <!-- price book -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Your price book</h2>
+        <p class="hint">What you pay for a pack, and how big that pack is. The cost per gram works itself out, and every dish that uses it updates.</p>
+      </div>
+      <div id="book"></div>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" data-act="add-ingredient">Add an ingredient</button>
+      </div>
+    </div>
+
+    <!-- dishes -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Your dishes</h2>
+        <p class="hint">Quantities are what one batch uses. Set how many portions that batch makes, and add the price you charge today to see whether the dish is making money.</p>
+      </div>
+      <div id="dishes"></div>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" data-act="add-dish">Add a dish</button>
+      </div>
+
+      <div class="totals" id="totals"></div>
+    </div>
+
+    <!-- formula -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>How the numbers are worked out</h2>
+        <p class="hint">Nothing hidden. Each dish above shows the same steps with your own numbers in them.</p>
+      </div>
+      <div class="formula">
+        <div class="step"><span class="n">1</span><span><b>Cost per gram.</b> What you pay for a pack, divided by the pack size in grams or millilitres. A 1 kg pack of chicken at ₹240 is ₹0.24 a gram.</span></div>
+        <div class="step"><span class="n">2</span><span><b>Ingredient cost.</b> For each ingredient line, the quantity times the cost per gram, added up for the batch.</span></div>
+        <div class="step"><span class="n">3</span><span><b>Trim and wastage.</b> The ingredient cost goes up by your wastage percentage, because you buy more than ends up on the plate. 5% on ₹70.65 is ₹3.53.</span></div>
+        <div class="step"><span class="n">4</span><span><b>Cost per plate.</b> That total divided by the portions the batch makes, plus the packaging for that plate. A takeaway box is not a plate, so dine-in and delivery packaging are separate numbers.</span></div>
+        <div class="step"><span class="n">5</span><span><b>Dine-in price.</b> Cost per plate ÷ target food cost % gives the price before tax; multiply by 1 + GST to keep the tax inside the menu price; round up to the next ₹5 so the food cost you land on is never above target.</span></div>
+        <div class="step"><span class="n">6</span><span><b>Delivery price.</b> The delivery plate cost is divided by the target and by (1 − commission − gateway), then multiplied by 1 + GST. Commission and gateway come off the pre-tax value, so the food cost is measured on what actually reaches you, not what the customer pays.</span></div>
+        <div class="step"><span class="n">7</span><span><b>Margin.</b> What is left per plate: the price excluding GST, less the plate cost. For delivery, the price excluding GST, less commission and gateway, less the plate cost.</span></div>
+      </div>
+    </div>
+
+    <div class="offer">
+      <h2>What ₹1,499 gets you</h2>
+      <p>Eight dishes costed properly in one workbook: your price book entered once, eight recipe cards, the dine-in and delivery price for every dish, and the menu engineering sheet that sorts your menu into stars, plowhorses, puzzles and dogs. Two days, Excel, and the file is yours to keep and update yourself. No subscription, no login.</p>
+      <span class="price">₹1,499 <small>eight dishes · two days · the workbook is yours</small></span>
+      <p style="margin-top:1rem">To take it: reply to the email or message this link came from, and say how many dishes you want costed. If you do not have quantities written down, say that too and we will quote the extra work honestly rather than guess.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" aria-label="MAYAM home">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M25 11 H11 V25"/><path d="M39 11 H53 V25"/><path d="M53 39 V53 H39"/><path d="M11 39 V53 H25"/>
+          <circle cx="32" cy="32" r="3.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="wordmark">Mayam</span>
+      </a>
+      <p class="tagline">Everything runs from the centre.</p>
+    </div>
+    <div class="meta">
+      <span>Chennai, India</span>
+      <span>&copy; 2026 MAYAM</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/demo-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.MAYAMDemo;
+  var nextId = 1;
+
+  var state = {
+    settings: { target: 30, gst: 5, commission: 22, gateway: 2, step: 5 },
+    book: [
+      { name: 'Chicken (boneless)', size: 1, unit: 'kg', price: 240 },
+      { name: 'Basmati rice', size: 1, unit: 'kg', price: 110 },
+      { name: 'Onion', size: 1, unit: 'kg', price: 35 },
+      { name: 'Tomato', size: 1, unit: 'kg', price: 40 },
+      { name: 'Cooking oil', size: 1, unit: 'L', price: 140 },
+      { name: 'Biryani masala', size: 100, unit: 'g', price: 60 },
+      { name: 'Ginger garlic paste', size: 200, unit: 'g', price: 50 },
+      { name: 'Curd', size: 1, unit: 'kg', price: 80 },
+      { name: 'Paneer', size: 1, unit: 'kg', price: 380 },
+      { name: 'Butter', size: 500, unit: 'g', price: 280 },
+      { name: 'Cream', size: 200, unit: 'ml', price: 90 }
+    ],
+    dishes: [
+      {
+        id: nextId++, name: 'Chicken biryani', waste: 5, portions: 1, packDine: 0, packDel: 8, price: 280,
+        lines: [
+          { ing: 'Chicken (boneless)', qty: 180, unit: 'g' },
+          { ing: 'Basmati rice', qty: 120, unit: 'g' },
+          { ing: 'Curd', qty: 30, unit: 'g' },
+          { ing: 'Cooking oil', qty: 20, unit: 'g' },
+          { ing: 'Onion', qty: 50, unit: 'g' },
+          { ing: 'Biryani masala', qty: 8, unit: 'g' },
+          { ing: 'Ginger garlic paste', qty: 10, unit: 'g' }
+        ]
+      },
+      {
+        id: nextId++, name: 'Paneer butter masala', waste: 5, portions: 1, packDine: 0, packDel: 8, price: 300,
+        lines: [
+          { ing: 'Paneer', qty: 120, unit: 'g' },
+          { ing: 'Tomato', qty: 150, unit: 'g' },
+          { ing: 'Onion', qty: 60, unit: 'g' },
+          { ing: 'Butter', qty: 20, unit: 'g' },
+          { ing: 'Cream', qty: 40, unit: 'ml' },
+          { ing: 'Cooking oil', qty: 15, unit: 'g' }
+        ]
+      },
+      {
+        id: nextId++, name: 'Veg fried rice', waste: 5, portions: 2, packDine: 0, packDel: 8, price: 160,
+        lines: [
+          { ing: 'Basmati rice', qty: 200, unit: 'g' },
+          { ing: 'Onion', qty: 60, unit: 'g' },
+          { ing: 'Tomato', qty: 50, unit: 'g' },
+          { ing: 'Cooking oil', qty: 25, unit: 'g' },
+          { ing: 'Butter', qty: 10, unit: 'g' },
+          { ing: 'Paneer', qty: 40, unit: 'g' }
+        ]
+      }
+    ]
+  };
+
+  var UNITS = ['g', 'kg', 'ml', 'L', 'each'];
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+
+  function money(n, dp) {
+    if (n === null || n === undefined || !isFinite(n)) return '—';
+    var v = dp === undefined ? 2 : dp;
+    return '₹' + n.toFixed(v);
+  }
+  function rupees(n) {
+    if (!isFinite(n)) return '—';
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function unitLabel(u) { return u === 'each' ? 'each' : u; }
+  function baseUnit(u) { return (u === 'each') ? 'each' : (u === 'kg' || u === 'g') ? 'g' : 'ml'; }
+
+  /* ---------- price book ---------- */
+
+  function renderBook() {
+    var host = $('#book');
+    host.innerHTML = state.book.map(function (item, i) {
+      var uc = C.unitCost(item.price, item.size, item.unit);
+      var unitTxt = uc === null ? 'Check the pack size and price' :
+        money(uc, 4) + ' per ' + baseUnit(item.unit);
+      return '' +
+        '<div class="row book-row" data-book-row="' + i + '">' +
+          '<div class="field book-name"><label>Ingredient</label>' +
+            '<input type="text" aria-label="Ingredient name" data-book="' + i + '" data-k="name" value="' + esc(item.name) + '" placeholder="Chicken (boneless)"></div>' +
+          '<div class="book-triple">' +
+            '<div class="field"><label>Pack size</label>' +
+              '<input type="number" inputmode="decimal" min="0" step="any" aria-label="Pack size" data-book="' + i + '" data-k="size" value="' + esc(item.size) + '"></div>' +
+            '<div class="field"><label>Unit</label>' +
+              '<select aria-label="Pack unit" data-book="' + i + '" data-k="unit">' +
+                UNITS.map(function (u) { return '<option value="' + u + '"' + (u === item.unit ? ' selected' : '') + '>' + unitLabel(u) + '</option>'; }).join('') +
+              '</select></div>' +
+            '<div class="field"><label>Pack price ₹</label>' +
+              '<input type="number" inputmode="decimal" min="0" step="any" aria-label="Pack price in rupees" data-book="' + i + '" data-k="price" value="' + esc(item.price) + '"></div>' +
+          '</div>' +
+          '<div class="row-foot"><span>Cost per unit <b data-book-unit="' + i + '">' + unitTxt + '</b></span>' +
+            '<button class="icon-btn" type="button" data-act="del-ingredient" data-i="' + i + '" aria-label="Remove ' + esc(item.name || 'ingredient') + '">&times;</button></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  /* ---------- dishes ---------- */
+
+  function ingredientOptions(selected) {
+    var names = state.book.map(function (b) { return b.name; });
+    var has = names.some(function (n) { return n === selected; });
+    var opts = names.map(function (n) {
+      return '<option value="' + esc(n) + '"' + (n === selected ? ' selected' : '') + '>' + esc(n) + '</option>';
+    });
+    if (selected && !has) {
+      opts.unshift('<option value="' + esc(selected) + '" selected>' + esc(selected) + ' (not in price book)</option>');
+    }
+    return '<option value="">Choose an ingredient</option>' + opts.join('');
+  }
+
+  function renderDishes() {
+    var host = $('#dishes');
+    host.innerHTML = state.dishes.map(function (d) {
+      var lines = d.lines.map(function (l, li) {
+        return '' +
+          '<div class="line">' +
+            '<div class="line-grid">' +
+              '<select class="sel-ing" data-dish="' + d.id + '" data-line="' + li + '" data-k="ing" aria-label="Ingredient">' + ingredientOptions(l.ing) + '</select>' +
+              '<input class="in-qty" type="number" inputmode="decimal" min="0" step="any" data-dish="' + d.id + '" data-line="' + li + '" data-k="qty" value="' + esc(l.qty) + '" aria-label="Quantity">' +
+              '<select class="sel-unit" data-dish="' + d.id + '" data-line="' + li + '" data-k="unit" aria-label="Unit">' +
+                UNITS.map(function (u) { return '<option value="' + u + '"' + (u === l.unit ? ' selected' : '') + '>' + unitLabel(u) + '</option>'; }).join('') +
+              '</select>' +
+            '</div>' +
+            '<button class="icon-btn" type="button" data-act="del-line" data-dish="' + d.id + '" data-line="' + li + '" aria-label="Remove ingredient line">&times;</button>' +
+          '</div>';
+      }).join('');
+
+      return '' +
+        '<div class="dish" data-dish-card="' + d.id + '">' +
+          '<div class="dish-head">' +
+            '<div class="field"><label>Dish name</label>' +
+              '<input type="text" aria-label="Dish name" data-dish="' + d.id + '" data-k="name" value="' + esc(d.name) + '" placeholder="Dish name"></div>' +
+            '<button class="icon-btn" type="button" data-act="del-dish" data-dish="' + d.id + '" aria-label="Remove dish">&times;</button>' +
+          '</div>' +
+          '<div class="dish-settings">' +
+            '<div class="field"><label>Trim / wastage %</label>' +
+              '<input type="number" inputmode="decimal" min="0" step="0.5" aria-label="Trim and wastage percent" data-dish="' + d.id + '" data-k="waste" value="' + esc(d.waste) + '"></div>' +
+            '<div class="field"><label>Portions per batch</label>' +
+              '<input type="number" inputmode="decimal" min="1" step="1" aria-label="Portions per batch" data-dish="' + d.id + '" data-k="portions" value="' + esc(d.portions) + '"></div>' +
+            '<div class="field"><label>Dine-in pack ₹</label>' +
+              '<input type="number" inputmode="decimal" min="0" step="1" aria-label="Dine-in packaging rupees" data-dish="' + d.id + '" data-k="packDine" value="' + esc(d.packDine) + '"></div>' +
+            '<div class="field"><label>Delivery pack ₹</label>' +
+              '<input type="number" inputmode="decimal" min="0" step="1" aria-label="Delivery packaging rupees" data-dish="' + d.id + '" data-k="packDel" value="' + esc(d.packDel) + '"></div>' +
+            '<div class="field"><label>Price today ₹</label>' +
+              '<input type="number" inputmode="decimal" min="0" step="1" aria-label="Price you charge today" data-dish="' + d.id + '" data-k="price" value="' + esc(d.price) + '"></div>' +
+          '</div>' +
+          '<div class="lines-head"><span class="label">Ingredients in one batch</span></div>' +
+          lines +
+          '<div class="btn-row" style="margin-top:.6rem">' +
+            '<button class="btn ghost small" type="button" data-act="add-line" data-dish="' + d.id + '">Add an ingredient line</button>' +
+          '</div>' +
+          '<div class="result" data-result="' + d.id + '"></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  /* ---------- results ---------- */
+
+  function resultHTML(d) {
+    var cost = C.dishCost(d, state.book);
+    var pr = C.menuPrices(cost.plateDine, cost.plateDel, state.settings);
+    var v = C.verdictFor(cost.plateDine, d.price, state.settings.target, state.settings.gst);
+    var fc = C.foodCostAt(cost.plateDine, d.price, state.settings.gst);
+
+    var warn = '';
+    if (cost.missing.length) {
+      warn = '<div class="verdict bad">These ingredients are not in your price book, so they are not costed: <b>' +
+        esc(cost.missing.join(', ')) + '</b>. Add them above, spelled the same way, or pick them from the list.</div>';
+    }
+    if (!pr.ok) {
+      warn += '<div class="verdict bad">Set a target food cost above zero to get a price.</div>';
+    }
+    if (pr.notWorkable) {
+      warn += '<div class="verdict bad">Commission plus gateway is 100% or more, so there is no delivery price that works. Check those two figures.</div>';
+    }
+
+    var dine = pr.dine === null ? '—' : rupees(pr.dine);
+    var del = pr.del === null ? '—' : rupees(pr.del);
+    var dineMargin = pr.dineMargin === null ? '—' : money(pr.dineMargin);
+    var delMargin = pr.delMargin === null ? '—' : money(pr.delMargin);
+
+    var working = '' +
+      '<details class="working"><summary>Show the working for ' + esc(d.name || 'this dish') + '</summary><ol>' +
+        '<li>Ingredients: <b>' + money(cost.ingredient) + '</b> for the batch (' + cost.lines.length + ' lines).</li>' +
+        '<li>Trim and wastage ' + (cost.wastePct % 1 === 0 ? cost.wastePct.toFixed(0) : cost.wastePct) + '%: ' + money(cost.ingredient) + ' × ' +
+          (1 + cost.wastePct / 100).toFixed(2) + ' = <b>' + money(cost.withWaste) + '</b>.</li>' +
+        '<li>÷ ' + cost.portions + ' portion' + (cost.portions === 1 ? '' : 's') + ': <b>' + money(cost.perPortion) + '</b>.</li>' +
+        '<li>+ dine-in packaging ' + money(cost.packDine) + ' = <b>' + money(cost.plateDine) + '</b> plate cost.</li>' +
+        '<li>÷ ' + pr.targetPct.toFixed(0) + '% target = ' + money(cost.plateDine / (pr.targetPct / 100)) +
+          '; × ' + (1 + pr.gstPct / 100).toFixed(2) + ' GST = ' + money(pr.dineRaw) +
+          '; rounded up to ₹' + pr.step + ' = <b>' + dine + '</b>.</li>' +
+        '<li>Delivery: plate ' + money(cost.plateDel) + ' (dine-in plate + ' + money(cost.packDel) + ' box) ÷ ' + pr.targetPct.toFixed(0) +
+          '% ÷ (1 − ' + pr.commPct.toFixed(0) + '% − ' + pr.gwPct.toFixed(0) + '%) × ' + (1 + pr.gstPct / 100).toFixed(2) +
+          ' = ' + (pr.delRaw === null ? '—' : money(pr.delRaw)) + '; rounded up = <b>' + del + '</b>.</li>' +
+        '<li>Dine-in margin: ' + dine + ' ÷ ' + (1 + pr.gstPct / 100).toFixed(2) + ' − ' + money(cost.plateDine) + ' = <b>' + dineMargin + '</b>.</li>' +
+        '<li>Delivery margin: ' + del + ' ÷ ' + (1 + pr.gstPct / 100).toFixed(2) + ' × (1 − ' + pr.commPct.toFixed(0) + '% − ' + pr.gwPct.toFixed(0) +
+          '%) − ' + money(cost.plateDel) + ' = <b>' + delMargin + '</b>.</li>' +
+      '</ol></details>';
+
+    return warn +
+      '<div class="result-grid">' +
+        '<div class="stat"><span class="k">Plate cost, dine-in</span><span class="v">' + money(cost.plateDine) + '</span>' +
+          '<span class="sub">' + money(cost.perPortion) + ' food + ' + money(cost.packDine) + ' packaging</span></div>' +
+        '<div class="stat"><span class="k">Plate cost, delivery</span><span class="v">' + money(cost.plateDel) + '</span>' +
+          '<span class="sub">' + money(cost.perPortion) + ' food + ' + money(cost.packDel) + ' box</span></div>' +
+        '<div class="stat"><span class="k">Dine-in price at ' + pr.targetPct.toFixed(0) + '%</span><span class="v">' + dine + '</span>' +
+          '<span class="sub">margin ' + dineMargin + ' a plate</span></div>' +
+        '<div class="stat"><span class="k">Delivery price at ' + pr.targetPct.toFixed(0) + '%</span><span class="v">' + del + '</span>' +
+          '<span class="sub">margin ' + delMargin + ' a plate</span></div>' +
+      '</div>' +
+      (v.kind === 'none' ? '<div class="verdict">' + esc(v.text) + '</div>' :
+        '<div class="verdict ' + v.kind + '">' + esc(v.text) + '</div>') +
+      (fc === null ? '' : '<p class="small muted" style="margin-top:.5rem">Food cost at the price you charge today: <b>' + fc.toFixed(1) + '%</b> of the GST-excluded sale.</p>') +
+      working;
+  }
+
+  function updateResults() {
+    state.dishes.forEach(function (d) {
+      var host = document.querySelector('[data-result="' + d.id + '"]');
+      if (host) host.innerHTML = resultHTML(d);
+    });
+    renderTotals();
+  }
+
+  function renderTotals() {
+    var leak = 0, losing = 0, over = 0, priced = 0;
+    state.dishes.forEach(function (d) {
+      var cost = C.dishCost(d, state.book);
+      var pr = C.menuPrices(cost.plateDine, cost.plateDel, state.settings);
+      if (pr.dine === null) return;
+      var p = Number(d.price);
+      if (p > 0) {
+        priced += 1;
+        var net = p / (1 + state.settings.gst / 100);
+        if (net < cost.plateDine) losing += 1;
+        else if (C.foodCostAt(cost.plateDine, p, state.settings.gst) > state.settings.target) over += 1;
+        leak += Math.max(0, pr.dine - p);
+      }
+    });
+
+    $('#totals').innerHTML =
+      '<div><span class="k">Menu leak, per plate</span><span class="v">' + rupees(leak) + '</span>' +
+        '<span class="sub">' + (priced ? 'sum of the gap between your price and the target price, across ' + priced + ' priced dish' + (priced === 1 ? '' : 'es') : 'add a price you charge to see this') + '</span></div>' +
+      '<div><span class="k">Losing money today</span><span class="v">' + losing + ' of ' + state.dishes.length + '</span>' +
+        '<span class="sub">dishes whose price does not cover the food after GST</span></div>' +
+      '<div><span class="k">Above your target</span><span class="v">' + over + ' of ' + state.dishes.length + '</span>' +
+        '<span class="sub">making money, but the food cost is over ' + state.settings.target + '%</span></div>';
+  }
+
+  /* ---------- events ---------- */
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+
+    if (t.dataset.set) {
+      state.settings[t.dataset.set] = parseFloat(t.value) || 0;
+      updateResults();
+      return;
+    }
+
+    if (t.dataset.book !== undefined) {
+      var bi = parseInt(t.dataset.book, 10);
+      var bk = t.dataset.k;
+      state.book[bi][bk] = (bk === 'name' || bk === 'unit') ? t.value : (parseFloat(t.value) || 0);
+      var item = state.book[bi];
+      var uc = C.unitCost(item.price, item.size, item.unit);
+      var label = document.querySelector('[data-book-unit="' + bi + '"]');
+      if (label) label.textContent = uc === null ? 'Check the pack size and price' : money(uc, 4) + ' per ' + baseUnit(item.unit);
+      updateResults();
+      return;
+    }
+
+    if (t.dataset.dish !== undefined && t.dataset.k) {
+      var did = parseInt(t.dataset.dish, 10);
+      var dish = state.dishes.filter(function (d) { return d.id === did; })[0];
+      if (!dish) return;
+      if (t.dataset.line !== undefined) {
+        var li = parseInt(t.dataset.line, 10);
+        var lk = t.dataset.k;
+        dish.lines[li][lk] = (lk === 'ing' || lk === 'unit') ? t.value : (parseFloat(t.value) || 0);
+      } else {
+        var k = t.dataset.k;
+        dish[k] = (k === 'name') ? t.value : (parseFloat(t.value) || 0);
+      }
+      updateResults();
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    if (e.target.tagName === 'SELECT' && e.target.dataset.book !== undefined) {
+      var bi = parseInt(e.target.dataset.book, 10);
+      state.book[bi].unit = e.target.value;
+      var item = state.book[bi];
+      var uc = C.unitCost(item.price, item.size, item.unit);
+      var label = document.querySelector('[data-book-unit="' + bi + '"]');
+      if (label) label.textContent = uc === null ? 'Check the pack size and price' : money(uc, 4) + ' per ' + baseUnit(item.unit);
+      updateResults();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var act = btn.dataset.act;
+
+    if (act === 'add-ingredient') {
+      state.book.push({ name: '', size: 1, unit: 'kg', price: 0 });
+      renderBook(); updateResults();
+    } else if (act === 'del-ingredient') {
+      state.book.splice(parseInt(btn.dataset.i, 10), 1);
+      renderBook(); renderDishes(); updateResults();
+    } else if (act === 'add-dish') {
+      state.dishes.push({ id: nextId++, name: 'New dish', waste: 5, portions: 1, packDine: 0, packDel: 8, price: 0, lines: [{ ing: '', qty: 0, unit: 'g' }] });
+      renderDishes(); updateResults();
+    } else if (act === 'del-dish') {
+      var id = parseInt(btn.dataset.dish, 10);
+      state.dishes = state.dishes.filter(function (d) { return d.id !== id; });
+      renderDishes(); updateResults();
+    } else if (act === 'add-line') {
+      var d2 = state.dishes.filter(function (d) { return d.id === parseInt(btn.dataset.dish, 10); })[0];
+      if (d2) { d2.lines.push({ ing: '', qty: 0, unit: 'g' }); renderDishes(); updateResults(); }
+    } else if (act === 'del-line') {
+      var d3 = state.dishes.filter(function (d) { return d.id === parseInt(btn.dataset.dish, 10); })[0];
+      if (d3) { d3.lines.splice(parseInt(btn.dataset.line, 10), 1); renderDishes(); updateResults(); }
+    }
+  });
+
+  renderBook();
+  renderDishes();
+  updateResults();
+})();
+</script>
+</body>
+</html>
