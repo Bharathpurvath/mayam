@@ -105,7 +105,12 @@
         <h2>The matrix</h2>
         <p class="hint" id="thresholds"></p>
       </div>
-      <div class="chart-wrap" id="chart"></div>
+      <div class="chart-holder" id="chart-holder">
+        <div class="chart-card">
+          <div class="chart-wrap" id="chart"></div>
+        </div>
+        <span class="chart-hint" aria-hidden="true">Swipe →</span>
+      </div>
       <div class="quad-legend">
         <div class="quad star"><b>Stars</b>Popular and profitable. Keep them exactly as they are, and put them where the eye lands first.</div>
         <div class="quad plow"><b>Plowhorses</b>Popular but thin. Raise the price a little or take cost out of the plate; do not cut the dish.</div>
@@ -281,6 +286,7 @@
       'Margin line: <b>' + inr(m.marginLine, 0) + '</b> a plate (the average across these ' + m.dishes + ' dishes).';
 
     document.getElementById('chart').innerHTML = buildSVG(m);
+    updateChartHint();
 
     /* classification per input row */
     m.rows.forEach(function (r, i) {
@@ -330,6 +336,21 @@
       renderInputs(); render();
     }
   });
+
+  /* The chart card scrolls sideways on narrow screens. Show a swipe cue and a
+     right-edge fade only while there is more chart to the right. */
+  function updateChartHint() {
+    var holder = document.getElementById('chart-holder');
+    var wrap = document.getElementById('chart');
+    if (!holder || !wrap) return;
+    var scrollable = wrap.scrollWidth > wrap.clientWidth + 2;
+    var atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2;
+    holder.classList.toggle('is-scrollable', scrollable && !atEnd);
+  }
+
+  var chartEl = document.getElementById('chart');
+  if (chartEl) chartEl.addEventListener('scroll', updateChartHint, { passive: true });
+  window.addEventListener('resize', updateChartHint);
 
   renderInputs();
   render();
