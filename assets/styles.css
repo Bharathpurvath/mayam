@@ -699,3 +699,66 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
 }
 
 .sample-link a:hover{border-bottom-color:var(--ink)}
+
+/* ---------- FAQ under the offer ---------- */
+
+.faq{
+  max-width:44em;
+  margin-top:2.2rem;
+}
+
+.faq h2{
+  font-size:clamp(1.3rem,3.2vw,1.8rem);
+  margin-bottom:.8rem;
+}
+
+.faq-item{
+  border-top:1px solid var(--rule);
+}
+
+.faq-item:last-of-type{border-bottom:1px solid var(--rule)}
+
+.faq-item > summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  min-height:44px;
+  padding:.55rem 0;
+  font-family:Fraunces,Georgia,serif;
+  font-size:1.02rem;
+  color:var(--ink);
+}
+
+.faq-item > summary::-webkit-details-marker{display:none}
+
+.faq-item > summary::after{
+  content:"+";
+  flex:none;
+  font-family:Inter,sans-serif;
+  font-size:1.15rem;
+  line-height:1;
+  color:var(--root);
+}
+
+.faq-item[open] > summary::after{content:"\2212"}
+
+.faq-a{
+  padding:0 0 .9rem;
+  font-size:.94rem;
+  color:var(--muted);
+}
+
+.faq-a p{margin:0}
+.faq-a p + p{margin-top:.6rem}
+
+.faq-a a{
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid rgba(30,77,63,.35);
+  padding-bottom:1px;
+}
+
+.faq-a a:hover{border-bottom-color:var(--ink)}
