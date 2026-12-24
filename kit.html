@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ₹349 workbook - menu costing you fill in yourself | MAYAM</title>
+<meta name="description" content="The same Excel workbook the ₹1,499 menu costing job uses, sold on its own for ₹349: a price book, a recipe card per dish and the menu engineering sheet. Formulas only, no macros, no subscription.">
+<link rel="canonical" href="https://bharathpurvath.github.io/mayam/kit.html">
+<meta name="theme-color" content="#F2ECE1">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MAYAM">
+<meta property="og:title" content="The ₹349 workbook - menu costing you fill in yourself">
+<meta property="og:description" content="The same workbook the ₹1,499 job uses, sold on its own: price book, recipe cards and the menu engineering sheet. Formulas only, no macros.">
+<meta property="og:url" content="https://bharathpurvath.github.io/mayam/kit.html">
+<meta property="og:image" content="https://bharathpurvath.github.io/mayam/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MAYAM menu costing workbook.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The ₹349 workbook">
+<meta name="twitter:description" content="Menu costing you fill in yourself: price book, recipe cards and the menu engineering sheet.">
+<meta name="twitter:image" content="https://bharathpurvath.github.io/mayam/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/demo.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MAYAM",
+  "alternateName": "Mayam",
+  "url": "https://bharathpurvath.github.io/mayam/",
+  "logo": "https://bharathpurvath.github.io/mayam/assets/og.png",
+  "image": "https://bharathpurvath.github.io/mayam/assets/og.png",
+  "slogan": "Everything runs from the centre.",
+  "description": "MAYAM is a small studio in Chennai that costs and prices restaurant menus, and does the data and reporting work behind them.",
+  "email": "mayam.menu@gmail.com",
+  "telephone": "+91-99625-98317",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-99625-98317",
+      "url": "https://wa.me/919962598317",
+      "areaServed": "IN"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Chennai",
+    "addressRegion": "Tamil Nadu",
+    "addressCountry": "IN"
+  },
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "The workbook, on its own",
+      "price": "349",
+      "priceCurrency": "INR",
+      "itemOffered": {
+        "@type": "Product",
+        "name": "Menu costing workbook",
+        "description": "A price book, a recipe card per dish and the menu engineering sheet, in Excel. Formulas only, no macros.",
+        "url": "https://bharathpurvath.github.io/mayam/kit.html"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Menu costing for eight dishes",
+      "price": "1499",
+      "priceCurrency": "INR",
+      "itemOffered": {
+        "@type": "Product",
+        "name": "Menu Margin",
+        "description": "Eight dishes costed and priced for you, in the same workbook.",
+        "url": "https://bharathpurvath.github.io/mayam/products.html#menu-margin"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .kit-hero{padding-block-start:clamp(2.5rem,7vw,4.5rem)}
+  .kit-hero h1{font-size:clamp(2rem,6.4vw,3.4rem);max-width:22ch}
+  .kit-price{display:inline-flex;align-items:baseline;gap:.6rem;margin-top:1.2rem}
+  .kit-price b{font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--ink);font-weight:500}
+  .kit-price span{font-size:.8rem;color:var(--muted)}
+  .kit-grid{display:grid;gap:1rem;grid-template-columns:1fr;margin-top:1.2rem}
+  @media(min-width:760px){.kit-grid{grid-template-columns:1fr 1fr}}
+  .kit-card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:1rem 1.1rem}
+  .kit-card h3{margin:0 0 .4rem;font-size:1.05rem}
+  .kit-card p{margin:0;font-size:.92rem;color:var(--muted)}
+  .kit-card p + p{margin-top:.5rem}
+  .kit-list{margin:.6rem 0 0;padding-left:1.1rem;font-size:.92rem;color:var(--muted)}
+  .kit-list li{margin-bottom:.35rem}
+  .kit-compare{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.9rem}
+  .kit-compare th{text-align:left;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+  .kit-compare th:not(:first-child),.kit-compare td:not(:first-child){text-align:center}
+  .kit-compare td{padding:.6rem .6rem;border-bottom:1px solid rgba(16,28,24,.08);color:var(--ink);vertical-align:top}
+  .kit-compare td:first-child{color:var(--muted)}
+  .kit-compare .col-this{background:rgba(30,77,63,.05)}
+  .kit-compare strong{font-weight:600}
+  .kit-note{border-left:3px solid var(--clay);background:rgba(192,106,69,.07);padding:.9rem 1rem;border-radius:0 10px 10px 0;margin-top:1.4rem;font-size:.92rem}
+  @media print{
+    .site-header,.site-footer,.no-print{display:none !important}
+    body{background:#fff}
+    .kit-card,.kit-note{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="MAYAM home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M25 11 H11 V25"/><path d="M39 11 H53 V25"/><path d="M53 39 V53 H39"/><path d="M11 39 V53 H25"/>
+        <circle cx="32" cy="32" r="3.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="wordmark">Mayam</span>
+    </a>
+    <div class="header-right">
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team</a>
+        <a href="products.html">Products</a>
+        <details class="navdemo">
+          <summary>Demo</summary>
+          <div class="navdemo-panel">
+            <a href="demo-menu-margin.html">Menu Margin calculator<span>Cost and price a dish</span></a>
+            <a href="demo-menu-matrix.html">Menu engineering matrix<span>Stars, plowhorses, puzzles, dogs</span></a>
+            <a href="demo-sales-leakage.html">Sales leakage analyser<span>Clean a sales export</span></a>
+            <a href="sample.html">A finished sample<span>Eight dishes costed and priced</span></a>
+          </div>
+        </details>
+      </nav>
+      <a class="wa-cta" href="https://wa.me/919962598317" rel="noopener" aria-label="Chat on WhatsApp: +91 99625 98317">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="wa-label">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap kit-hero">
+    <p class="eyebrow">The workbook, on its own</p>
+    <h1>Cost your own menu, with the workbook we use.</h1>
+    <p class="lede">The same Excel workbook that goes out with the ₹1,499 menu costing job, sold on its own. You put in your pack prices and your recipes; it works out the plate cost, the dine-in price, the delivery price and which dishes earn.</p>
+    <div class="kit-price"><b>₹349</b><span>one payment · the file is yours</span></div>
+    <div class="btn-row" style="margin-top:1.3rem">
+      <a class="btn" href="https://wa.me/919962598317?text=I%20want%20the%20%E2%82%B9349%20workbook" rel="noopener">Message on WhatsApp</a>
+      <a class="btn ghost" href="mailto:mayam.menu@gmail.com?subject=I%20want%20the%20%E2%82%B9349%20workbook">Write to mayam.menu@gmail.com</a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What is in it</h2>
+    <div class="kit-grid">
+      <div class="kit-card">
+        <h3>The price book</h3>
+        <p>What you pay for each pack, how big the pack is, and the cost per gram or millilitre worked out from those two numbers. Change a supplier rate once and every dish that uses that ingredient recalculates.</p>
+      </div>
+      <div class="kit-card">
+        <h3>A recipe card per dish</h3>
+        <p>One card per dish: the ingredients and quantities for a batch, the trim and wastage, how many portions the batch makes, and the packaging for dine-in and for delivery counted separately.</p>
+      </div>
+      <div class="kit-card">
+        <h3>The menu sheet</h3>
+        <p>Every dish on one page with its plate cost, the price that holds your target food cost, and the margin you keep — with the 5% GST inside the price and the aggregator commission and gateway taken off the delivery price.</p>
+      </div>
+      <div class="kit-card">
+        <h3>The menu engineering sheet</h3>
+        <p>Your dishes sorted into stars, plowhorses, puzzles and dogs from your own units sold and your own margin per plate, so you can see what to push, reprice or cut.</p>
+      </div>
+    </div>
+    <div class="kit-note">
+      <p><strong>Formulas only, no macros.</strong> Every cell is a formula you can open and read, so you can check the arithmetic yourself and change it. It opens in Excel, LibreOffice and Google Sheets. Nothing to install, no add-in, no login, and no subscription: the file is yours to keep and update for as long as you like.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Who it suits, and who it does not</h2>
+    <div class="kit-grid">
+      <div class="kit-card">
+        <h3>Buy this if</h3>
+        <ul class="kit-list">
+          <li>You already know your pack prices, or you are happy to collect them.</li>
+          <li>You want to do the costing yourself, on your own time, and keep doing it.</li>
+          <li>You want the maths set up properly once, so the next price change takes minutes.</li>
+        </ul>
+      </div>
+      <div class="kit-card">
+        <h3>Do not buy this if</h3>
+        <ul class="kit-list">
+          <li>You want someone else to cost the dishes and hand you the finished sheet.</li>
+          <li>Your recipes are not written down anywhere and you would rather talk them through.</li>
+        </ul>
+        <p>That is the <a href="products.html#menu-margin">₹1,499 menu costing job</a>: eight dishes costed and priced for you, in this same workbook, two days after your rates and quantities arrive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>The two, side by side</h2>
+    <div class="table-scroll">
+      <table class="kit-compare">
+        <thead>
+          <tr><th>What you get</th><th class="col-this">₹349 workbook</th><th>₹1,499 menu costing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Who does the costing</td><td class="col-this"><strong>You</strong></td><td><strong>We do</strong></td></tr>
+          <tr><td>The Excel workbook</td><td class="col-this">Yes, on its own</td><td>Yes, filled in for you</td></tr>
+          <tr><td>Dishes costed</td><td class="col-this">The ones you enter</td><td>Eight, costed and priced</td></tr>
+          <tr><td>What you send us</td><td class="col-this">Nothing</td><td>Pack prices and rough quantities</td></tr>
+          <tr><td>How long it takes</td><td class="col-this">Right away</td><td>Two days from the numbers arriving</td></tr>
+          <tr><td>Price</td><td class="col-this"><strong>₹349</strong></td><td><strong>₹1,499</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:.9rem">Not sure which one you need? Send a message and describe your menu. If the workbook on its own will not get you there, we will say so rather than sell you the wrong thing.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Getting the workbook</h2>
+    <p>Write to us and say you want the ₹349 workbook. We send it over and take the payment however suits you. One payment, no account, no subscription.</p>
+    <div class="btn-row" style="margin-top:1.1rem">
+      <a class="btn" href="https://wa.me/919962598317?text=I%20want%20the%20%E2%82%B9349%20workbook" rel="noopener">Message on WhatsApp</a>
+      <a class="btn ghost" href="mailto:mayam.menu@gmail.com?subject=I%20want%20the%20%E2%82%B9349%20workbook">Email us about the workbook</a>
+    </div>
+    <p class="small muted" style="margin-top:1rem">Want to see the output first? <a href="sample.html">Read a finished sample</a> — eight dishes costed and priced for an invented kitchen, every number shown.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" aria-label="MAYAM home">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M25 11 H11 V25"/><path d="M39 11 H53 V25"/><path d="M53 39 V53 H39"/><path d="M11 39 V53 H25"/>
+          <circle cx="32" cy="32" r="3.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="wordmark">Mayam</span>
+      </a>
+      <p class="tagline">Everything runs from the centre.</p>
+      <p style="font-family:'Noto Sans Tamil',Inter,sans-serif;font-size:.95rem;color:var(--muted);margin-top:.45rem">மையம் maiyam · the centre</p>
+    </div>
+    <div class="meta">
+      <span>Chennai, India</span>
+      <span class="foot-area">Serving restaurants in Chennai</span>
+      <a class="foot-mail" href="mailto:mayam.menu@gmail.com" style="text-transform:none;letter-spacing:0;color:inherit;text-decoration:none;border-bottom:1px solid rgba(30,77,63,.35);padding-bottom:1px;font-size:.84rem">mayam.menu@gmail.com</a>
+      <a class="foot-wa" href="https://wa.me/919962598317" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span>WhatsApp +91 99625 98317</span>
+      </a>
+      <span>&copy; 2026 MAYAM</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
