@@ -645,6 +645,16 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
   }
 }
 
+@media(max-width:600px){
+  /* five nav items plus the WhatsApp button no longer fit one row on a phone */
+  .site-header .wrap{flex-wrap:wrap;gap:.3rem .5rem;padding-block:.35rem}
+  .site-header .brand{order:1}
+  .header-right{display:contents}
+  .site-header .wa-cta{order:2;margin-left:auto}
+  .site-header .nav{order:3;flex:1 1 100%;justify-content:flex-start;gap:.85rem;padding-block:.15rem}
+  .site-header .nav a::before,.site-header .navdemo > summary::before{height:36px}
+}
+
 @media(max-width:430px){
   .site-header .wrap{gap:.55rem}
   .header-right{gap:.5rem}
