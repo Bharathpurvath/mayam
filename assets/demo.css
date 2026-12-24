@@ -181,11 +181,11 @@ button{font-family:inherit;cursor:pointer}
 .btn:hover{background:var(--root);border-color:var(--root)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(16,28,24,.3)}
 .btn.ghost:hover{background:rgba(30,77,63,.07);color:var(--root);border-color:var(--root)}
-.btn.small{min-height:38px;padding:.35rem .7rem;font-size:.66rem}
+.btn.small{min-height:44px;padding:.35rem .7rem;font-size:.66rem}
 .btn-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 
 .icon-btn{
-  width:38px;height:38px;
+  width:44px;height:44px;
   flex:none;
   display:grid;place-items:center;
   border-radius:8px;
@@ -222,7 +222,7 @@ button{font-family:inherit;cursor:pointer}
 .book-row .book-name{margin-bottom:.5rem}
 .book-row .book-triple{display:grid;gap:.5rem;grid-template-columns:minmax(0,1fr) 5.2rem minmax(0,1.1fr)}
 .book-row .row-foot{margin-top:.45rem}
-.book-row .row-foot .icon-btn{width:34px;height:34px}
+.book-row .row-foot .icon-btn{width:44px;height:44px}
 @media(min-width:680px){
   .book-row{display:grid;grid-template-columns:1.3fr 1.7fr auto;gap:.7rem;align-items:end}
   .book-row .book-name{margin-bottom:0}
@@ -341,10 +341,20 @@ button{font-family:inherit;cursor:pointer}
 }
 .working summary{
   cursor:pointer;
+  position:relative;
   font-size:.72rem;
   letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--root);
+}
+.working summary::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  right:-6px;
+  top:50%;
+  height:44px;
+  transform:translateY(-50%);
 }
 .working ol{margin:.7rem 0 0;padding-left:1.15rem}
 .working li{margin-bottom:.3rem}
