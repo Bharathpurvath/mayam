@@ -656,3 +656,29 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
 @media(max-width:345px){
   .brand .wordmark{display:none}
 }
+
+/* ---------- touch targets ----------
+   Text-sized controls keep their look; an invisible 44px band around them
+   gives a full-size tap area on phones and tablets. */
+
+.nav a,.brand,.navdemo > summary,.offer-actions a.mail{position:relative}
+
+.nav a::before,.navdemo > summary::before,.offer-actions a.mail::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  right:-6px;
+  top:50%;
+  height:44px;
+  transform:translateY(-50%);
+}
+
+.brand::before{
+  content:"";
+  position:absolute;
+  left:-10px;
+  right:-10px;
+  top:50%;
+  height:44px;
+  transform:translateY(-50%);
+}
