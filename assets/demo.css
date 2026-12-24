@@ -530,6 +530,10 @@ table.demo-table tr.flag td{background:rgba(165,52,31,.05)}
 }
 .offer a.mail:hover{border-bottom-color:var(--sand)}
 
+/* the offer block also sits inside a product body, where the body paragraph colour wins */
+.product .body .offer p{color:rgba(242,236,225,.86);max-width:38em}
+.product .body .offer h2{color:var(--sand)}
+
 /* ---------- small helpers ---------- */
 
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
