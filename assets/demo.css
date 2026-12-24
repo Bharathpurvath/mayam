@@ -414,6 +414,29 @@ button{font-family:inherit;cursor:pointer}
 
 .chart-wrap{overflow-x:auto;overflow-y:hidden;border-radius:12px;background:#fff;border:1px solid var(--rule);padding:.6rem;-webkit-overflow-scrolling:touch}
 .chart-wrap svg{display:block;width:100%;min-width:380px;height:auto}
+.chart-holder{position:relative}
+.chart-card{position:relative}
+.chart-hint{
+  display:none;
+  margin:.5rem .15rem 0;
+  text-align:right;
+  font-size:.6rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.chart-holder.is-scrollable .chart-hint{display:block}
+.chart-holder.is-scrollable .chart-card::after{
+  content:"";
+  position:absolute;
+  top:1px;
+  right:1px;
+  bottom:1px;
+  width:2.4rem;
+  border-radius:0 11px 11px 0;
+  pointer-events:none;
+  background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.94));
+}
 
 .quad-legend{
   display:grid;
