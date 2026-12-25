@@ -148,6 +148,11 @@
       </div>
 
       <div class="totals" id="totals"></div>
+
+      <div class="btn-row" style="margin-top:1.4rem">
+        <button class="btn ghost" type="button" data-act="download">Download the costing sheet (CSV)</button>
+      </div>
+      <p class="small muted" style="margin-top:.5rem">One row per dish, with your target food cost, GST, commission and gateway written at the top of the file, so it still makes sense when you open it next month.</p>
     </div>
 
     <!-- formula -->
@@ -267,6 +272,38 @@
   var UNITS = ['g', 'kg', 'ml', 'L', 'each'];
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
 
+
+  /* ---------- keep the numbers: CSV download ---------- */
+
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function numCell(n) {
+    return (n === null || n === undefined || !isFinite(n)) ? '' : n;
+  }
+  function round2(n) {
+    return (n === null || n === undefined || !isFinite(n)) ? '' : Math.round(n * 100) / 100;
+  }
+  function todayISO() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function saveCSV(name, rows) {
+    var body = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+    var blob = new Blob(['\ufeff' + body], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
   function money(n, dp) {
     if (n === null || n === undefined || !isFinite(n)) return '—';
     var v = dp === undefined ? 2 : dp;
@@ -372,6 +409,49 @@
           '<div class="result" data-result="' + d.id + '"></div>' +
         '</div>';
     }).join('');
+  }
+
+  /* ---------- the costing sheet as a file ---------- */
+
+  function costingRows() {
+    var s = state.settings;
+    var rows = [
+      ['MAYAM menu costing sheet'],
+      ['Made with the Menu Margin calculator at bharathpurvath.github.io/mayam'],
+      ['Downloaded', todayISO()],
+      ['Target food cost %', numCell(s.target)],
+      ['GST % (inside the menu price)', numCell(s.gst)],
+      ['Delivery commission %', numCell(s.commission)],
+      ['Payment gateway %', numCell(s.gateway)],
+      ['Prices rounded up to (Rs)', numCell(s.step)],
+      ['Every number below is one you entered in the demo. Nothing was sent anywhere.'],
+      [],
+      ['Dish', 'Portions per batch', 'Trim and wastage %', 'Food per portion (Rs)',
+       'Dine-in packaging (Rs)', 'Plate cost dine-in (Rs)', 'Dine-in price at target (Rs)',
+       'Dine-in margin a plate (Rs)', 'Delivery packaging (Rs)', 'Plate cost delivery (Rs)',
+       'Delivery price at target (Rs)', 'Delivery margin a plate (Rs)', 'Price you charge today (Rs)',
+       'Food cost at that price %', 'What the price says']
+    ];
+    state.dishes.forEach(function (d) {
+      var cost = C.dishCost(d, state.book);
+      var pr = C.menuPrices(cost.plateDine, cost.plateDel, s);
+      var v = C.verdictFor(cost.plateDine, d.price, s.target, s.gst);
+      var fc = C.foodCostAt(cost.plateDine, d.price, s.gst);
+      rows.push([
+        d.name || 'Untitled dish',
+        numCell(cost.portions), numCell(cost.wastePct), round2(cost.perPortion),
+        numCell(cost.packDine), round2(cost.plateDine),
+        pr.dine === null ? '' : pr.dine,
+        pr.dineMargin === null ? '' : round2(pr.dineMargin),
+        numCell(cost.packDel), round2(cost.plateDel),
+        pr.del === null ? '' : pr.del,
+        pr.delMargin === null ? '' : round2(pr.delMargin),
+        numCell(d.price),
+        fc === null ? '' : Math.round(fc * 10) / 10,
+        v.kind === 'none' ? '' : v.text
+      ]);
+    });
+    return rows;
   }
 
   /* ---------- results ---------- */
@@ -539,6 +619,8 @@
     } else if (act === 'add-line') {
       var d2 = state.dishes.filter(function (d) { return d.id === parseInt(btn.dataset.dish, 10); })[0];
       if (d2) { d2.lines.push({ ing: '', qty: 0, unit: 'g' }); renderDishes(); updateResults(); }
+    } else if (act === 'download') {
+      saveCSV('mayam-costing-sheet-' + todayISO() + '.csv', costingRows());
     } else if (act === 'del-line') {
       var d3 = state.dishes.filter(function (d) { return d.id === parseInt(btn.dataset.dish, 10); })[0];
       if (d3) { d3.lines.splice(parseInt(btn.dataset.line, 10), 1); renderDishes(); updateResults(); }
