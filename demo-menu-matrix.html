@@ -120,6 +120,11 @@
         <div class="quad dog"><b>Dogs</b>Neither popular nor profitable. Cut them, or rebuild the dish and the price together.</div>
       </div>
       <div class="mx-list" id="matrix-table"></div>
+
+      <div class="btn-row" style="margin-top:1.4rem">
+        <button class="btn ghost" type="button" data-act="download">Download the matrix (CSV)</button>
+      </div>
+      <p class="small muted" style="margin-top:.5rem">Every dish with its units, margin and contribution a week, the box it landed in, and the two lines those boxes are drawn from.</p>
     </div>
 
     <div class="panel">
@@ -192,6 +197,38 @@
   var COLORS = { Star: '#1E4D3F', Plowhorse: '#C06A45', Puzzle: '#6E8C7E', Dog: '#4C5A53' };
   var TINTS = { Star: 'rgba(30,77,63,.07)', Plowhorse: 'rgba(192,106,69,.07)', Puzzle: 'rgba(110,140,126,.06)', Dog: 'rgba(76,90,83,.06)' };
 
+
+  /* ---------- keep the numbers: CSV download ---------- */
+
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function numCell(n) {
+    return (n === null || n === undefined || !isFinite(n)) ? '' : n;
+  }
+  function round2(n) {
+    return (n === null || n === undefined || !isFinite(n)) ? '' : Math.round(n * 100) / 100;
+  }
+  function todayISO() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function saveCSV(name, rows) {
+    var body = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+    var blob = new Blob(['\ufeff' + body], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -200,6 +237,30 @@
   function inr(n, dp) {
     if (!isFinite(n)) return '—';
     return '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 });
+  }
+
+  /* ---------- the matrix as a file ---------- */
+
+  function matrixRows() {
+    var m = C.classify(state.dishes, state.factor / 100);
+    var rows = [
+      ['MAYAM menu engineering matrix'],
+      ['Made with the matrix demo at bharathpurvath.github.io/mayam'],
+      ['Downloaded', todayISO()],
+      ['Popularity factor %', numCell(state.factor)],
+      ['Popularity line (units a week)', Math.round(m.popLine)],
+      ['Margin line (Rs a plate)', Math.round(m.marginLine)],
+      ['Average units a week', Math.round(m.avgUnits)],
+      ['Every number below is one you entered in the demo. Nothing was sent anywhere.'],
+      [],
+      ['#', 'Dish', 'Units a week', 'Margin a plate (Rs)', 'Contribution a week (Rs)', 'Box']
+    ];
+    m.rows.forEach(function (r, i) {
+      rows.push([i + 1, r.name || 'Dish ' + (i + 1), numCell(r.units), numCell(r.margin), numCell(r.contribution), r.quadrant]);
+    });
+    rows.push([]);
+    rows.push(['Total', '', numCell(m.totalUnits), '', numCell(m.totalContribution), '']);
+    return rows;
   }
 
   function renderInputs() {
@@ -331,7 +392,9 @@
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-act]');
     if (!btn) return;
-    if (btn.dataset.act === 'add') {
+    if (btn.dataset.act === 'download') {
+      saveCSV('mayam-menu-matrix-' + todayISO() + '.csv', matrixRows());
+    } else if (btn.dataset.act === 'add') {
       state.dishes.push({ name: 'New dish', units: 0, margin: 0 });
       renderInputs(); render();
     } else if (btn.dataset.act === 'del') {
