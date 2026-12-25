@@ -401,6 +401,9 @@ section{padding-block:clamp(3.5rem,9vw,6.5rem)}
 }
 
 .person .role{
+  /* two lines of role text reserved on every card, so a wrapped role does not
+     leave its neighbour short. min-height only: a longer role is never cut. */
+  min-height:3.3em;
   font-size:.74rem;
   letter-spacing:.08em;
   color:var(--muted);
