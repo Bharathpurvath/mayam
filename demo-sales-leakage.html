@@ -117,6 +117,10 @@
         <p class="hint" id="result-hint">The sample below is loaded so you can see the result. Clear it and paste your own rows to run it on your data.</p>
       </div>
       <div id="results"></div>
+      <div class="btn-row" style="margin-top:1.4rem">
+        <button class="btn ghost" type="button" data-act="download">Download the checked rows (CSV)</button>
+      </div>
+      <p class="small muted" style="margin-top:.5rem">Every row you pasted, in the same order, with what was found on it and whether it counted. Nothing is dropped from the file, so you can check it line by line.</p>
     </div>
 
     <div class="offer">
@@ -184,6 +188,38 @@
     unreadable: 'Amount unreadable'
   };
 
+
+  /* ---------- keep the numbers: CSV download ---------- */
+
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function numCell(n) {
+    return (n === null || n === undefined || !isFinite(n)) ? '' : n;
+  }
+  function round2(n) {
+    return (n === null || n === undefined || !isFinite(n)) ? '' : Math.round(n * 100) / 100;
+  }
+  function todayISO() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function saveCSV(name, rows) {
+    var body = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+    var blob = new Blob(['\ufeff' + body], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -193,6 +229,56 @@
     if (!isFinite(n)) return '—';
     var v = dp === undefined ? 0 : dp;
     return '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: v, maximumFractionDigits: v });
+  }
+
+  /* ---------- the checked rows as a file ---------- */
+
+  function pastedHeader() {
+    var lines = String(document.getElementById('input').value || '').split(/\r?\n/).filter(function (l) { return l.trim() !== ''; });
+    if (!lines.length) return null;
+    var line = lines[0];
+    if (line.indexOf('\t') > -1) return line.split('\t').map(function (c) { return c.trim(); });
+    if (line.indexOf(',') > -1) return line.split(',').map(function (c) { return c.trim(); });
+    return line.trim().split(/\s{2,}/);
+  }
+
+  function checkedRows(a) {
+    var rows = [
+      ['MAYAM sales check'],
+      ['Made with the sales leakage demo at bharathpurvath.github.io/mayam'],
+      ['Downloaded', todayISO()],
+      ['Rows read', a.rowCount],
+      ['Header line used', a.hasHeader ? 'yes' : 'no'],
+      ['Rows kept', a.kept],
+      ['Rows flagged', a.problemCount],
+      ['Raw total as pasted (Rs)', a.rawTotal],
+      ['Cleaned revenue (Rs)', a.cleanedTotal],
+      ['The gap (Rs)', a.gap],
+      ['Exact duplicates', a.counts.duplicate],
+      ['Cancelled', a.counts.cancelled],
+      ['Zero amount', a.counts.zero],
+      ['Credit / negative', a.counts.negative],
+      ['Amount unreadable', a.counts.unreadable],
+      ['Each row below is as you pasted it, with what was found on it. Nothing was sent anywhere.'],
+      []
+    ];
+
+    var head = a.hasHeader ? (pastedHeader() || a.header.slice()) : null;
+    if (!head) {
+      var width = 0;
+      a.rows.forEach(function (r) { if (r.cells.length > width) width = r.cells.length; });
+      head = [];
+      for (var i = 0; i < width; i++) head.push('Column ' + (i + 1));
+    }
+    rows.push(head.concat(['Check', 'Amount read (Rs)', 'Counted']));
+    a.rows.forEach(function (r) {
+      rows.push(r.cells.concat([
+        r.reason ? REASON_LABEL[r.reason] : 'kept',
+        r.amount === null ? '' : r.amount,
+        r.kept ? 'yes' : 'no'
+      ]));
+    });
+    return rows;
   }
 
   function run() {
@@ -259,6 +345,13 @@
       run();
     } else if (btn.dataset.act === 'analyse') {
       run();
+    } else if (btn.dataset.act === 'download') {
+      var text = document.getElementById('input').value;
+      if (!text.trim()) {
+        document.getElementById('result-hint').textContent = 'Load the sample or paste your rows first, then download.';
+        return;
+      }
+      saveCSV('mayam-checked-rows-' + todayISO() + '.csv', checkedRows(C.analyse(text)));
     }
   });
 
