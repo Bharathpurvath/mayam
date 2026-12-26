@@ -1,4 +1,5 @@
 User-agent: *
-Allow: /
+Disallow: /
 
-Sitemap: https://bharathpurvath.github.io/mayam/sitemap.xml
+# This host is retired. The site is at https://mayamcosting.pages.dev
+Sitemap: https://mayamcosting.pages.dev/sitemap.xml
